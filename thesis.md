@@ -93,7 +93,7 @@ Die Oberfläche wurde so gestaltet, dass Temperaturwerte über entsprechende Ein
 Zusätzlich wurde ein Bereich zur Darstellung der bereits erfassten Temperaturwerte erstellt. Dort wurden die gespeicherten Einträge sowie die berechneten statistischen Ergebnisse angezeigt. Durch die Verwendung von FreeMarker konnten die von der Anwendungslogik bereitgestellten Informationen dynamisch in die HTML-Vorlage eingebunden werden.
 Damit bildete die Benutzeroberfläche die Grundlage für die weitere Implementierung. Sie ermöglichte die Eingabe der Daten und stellte die Ergebnisse der Verarbeitung für den Benutzer dar.
 
-![Abbildung 1: Erste Version von Weatherstation](images/1.png){width=80%}
+![Erste Version der Weatherstation](images/1.png){ width=80% }
 
 ## Verarbeitung und Validierung der Benutzereingaben mit Groovy und Java
 
