@@ -6,7 +6,7 @@ author: "Fayez Sohaila"
 studentnumber: "1303146"
 date: "30. November 2026"
 
-reviewer1:  "Prof.Dr.Robin Rasch, HSBI"
+reviewer:  "Prof.Dr.Robin Rasch, HSBI"
 
 #keywords: [Markdown, Example]
 lang: de-DE
@@ -28,7 +28,8 @@ footer-center: "\\pagemark"     # page number
 footer-right:  "\\hspace{1mm}"  # off
 
 
-
+nocite: |
+  @*
 ---
 
 
