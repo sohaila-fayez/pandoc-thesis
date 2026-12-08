@@ -140,7 +140,7 @@ Auch das erneute Auslesen der Temperaturwerte wurde angepasst. Dafür wird Entit
 Mit der Umstellung auf eine Datenbank änderte sich ebenfalls die Grundlage für die statistischen Berechnungen. Die benötigten Temperaturwerte werden nun aus der Datenbank gelesen. Die Berechnungen ermitteln weiterhin den Durchschnitt, das Minimum, das Maximum und die maximale Differenz zwischen dem höchsten und niedrigsten Temperaturwert.
 Nach dieser Erweiterung konnten die erfassten Temperaturwerte dauerhaft gespeichert und unabhängig von der ursprünglichen Session erneut abgerufen werden. Die Datenbank übernahm damit die zentrale Rolle bei der Speicherung und Bereitstellung der Temperaturdaten.
 
-![Datenbankeinträge](images/7.png)
+![Gespeicherte Temperaturwerte in der Datenbank](images/7.png)
 
 ![Anzeige der gespeicherten Temperaturwerte](images/3.png)
 
@@ -197,9 +197,9 @@ Bei der Verarbeitung einer API-Anfrage werden die übermittelten Parameter an de
 Ein wesentlicher Bestandteil der Umsetzung bestand darin, die REST-API mit den zuvor erstellten Services zu verbinden. Dadurch konnte auf die bereits implementierte Anwendungslogik zurückgegriffen werden. Die Funktionen zur Speicherung, zum Auslesen und zur Berechnung der Temperaturwerte mussten somit nicht ein zweites Mal für die REST-Schnittstelle entwickelt werden.
 Durch diese Verbindung wurde eine zusätzliche Zugriffsmöglichkeit auf die Wetterstations-Anwendung geschaffen. Die vorhandenen Funktionen konnten nun nicht nur über die Weboberfläche, sondern auch über die REST-Schnittstelle angesprochen werden.
 
-![](images/8.png)
+![Ausführung einer REST-API-Anfrage mit Bruno](images/8.png)
 
-![Beispielhafte REST-API-Anfragen und -Antworten in Bruno](images/9.png)
+![Darstellung der REST-API-Antwort in Bruno](images/9.png)
 
 # Weitere Entwicklungsaufgaben
 
@@ -220,14 +220,14 @@ Im Rahmen der Aufgabe wurden die fest hinterlegten Werte durch geeignete Variabl
 Eine weitere Entwicklungsaufgabe bestand darin, Inhalte aus einer vorhandenen Datei als Inhalt für die Allgemeinen Geschäftsbedingungen (AGB) zu hinterlegen. Dafür mussten die bereitgestellten Inhalte in die vorgesehene Struktur der Anwendung übernommen werden.
 Zusätzlich wurden die entsprechenden englischen Übersetzungen ergänzt, damit die Inhalte auch in der englischsprachigen Anwendung verfügbar sind. Nach Abschluss der Anpassungen wurden die Änderungen in einem separaten Git-Feature-Branch bereitgestellt und in das Repository übertragen.
 
-# Softwaretesting
+## Softwaretesting
 
 Ein weiterer Bestandteil der Praxisphase war die Einarbeitung in das Softwaretesting. Dazu wurden zunächst grundlegende Informationen zur Erstellung und Durchführung von Tests recherchiert.
 Anschließend wurde die Klasse EcsPartyWorker als Grundlage für eine praktische Testaufgabe bereitgestellt. Zunächst wurde die Funktionalität der Klasse analysiert und mögliche Testfälle wurden dokumentiert. Darauf aufbauend wurden Integrationstests implementiert und ausgeführt.
 Für die Tests wurden sowohl bereits vorhandene Datenbankdaten als auch zusätzliche Testdaten verwendet. Fehlende Testdaten wurden in XML-Konfigurationsdateien definiert und während der Testausführung zusammen mit der Testklasse erzeugt. Diese zusätzlichen Daten wurden nicht dauerhaft in der Datenbank gespeichert.
 Durch diese Aufgabe konnten praktische Erfahrungen mit der Analyse von bestehendem Code sowie der Planung, Implementierung und Durchführung von Integrationstests gesammelt werden.
 
-# Entwicklungsumgebung und Fehlerbehebung
+## Entwicklungsumgebung und Fehlerbehebung
 
 Im Verlauf der Praxisphase war es erforderlich, die Entwicklungsumgebung für die Arbeit mit der ecomify Suite einzurichten. Dazu gehörten die Konfiguration der benötigten Komponenten sowie die Vorbereitung der Umgebung für den Build- und Startvorgang der Anwendung. Während dieser Einrichtung traten mehrere technische Probleme auf, die zunächst analysiert und anschließend behoben werden mussten.
 Ein Problem trat während des Build-Prozesses auf. Dieser wurde bei einem bestimmten Schritt abgebrochen, da eine benötigte Abhängigkeit nicht aufgelöst werden konnte. Zur Untersuchung des Fehlers wurde Unterstützung durch eine Kollegin in Anspruch genommen. Dabei stellte sich heraus, dass in der Datei gradle.properties die erforderlichen Zugangsdaten, bestehend aus Benutzername und Passwort, fehlten. Nach Ergänzung der entsprechenden Konfiguration konnte der Build-Prozess erfolgreich fortgesetzt werden.
