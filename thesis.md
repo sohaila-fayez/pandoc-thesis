@@ -1,9 +1,9 @@
 ---
 title: "Praxisphasenbericht"
 #subtitle: "From Markdown to LaTeX to PDF"
-author: "F"
+author: "Fayez Sohaila"
 
-studentnumber: "8"
+studentnumber: "1303146"
 date: "30. November 2026"
 
 reviewer1:  "Prof.Dr.Robin Rasch, HSBI"
@@ -50,7 +50,7 @@ Ziel der Praxisphase war es, theoretische Kenntnisse aus dem Studium auf praktis
 
 # Einführung in Apache OFBiz und die Entwicklungsumgebung
 
-Zu Beginn der Praxisphase erfolgte eine Einführung in Apache OFBiz, da dieses Framework die technische Grundlage für einen Großteil der Entwicklungsaufgaben bildete. Apache OFBiz ist ein Open-Source-Framework zur Entwicklung von Unternehmensanwendungen. Es stellt verschiedene Komponenten und Funktionen bereit, die zur Umsetzung geschäftlicher Anwendungen genutzt und erweitert werden können. Dazu gehören unter anderem die Verarbeitung von Geschäftsprozessen, die Verwaltung von Daten und die Kommunikation zwischen einzelnen Anwendungskomponenten [@ofbizDeveloperManual].
+Zu Beginn der Praxisphase erfolgte eine Einführung in Apache OFBiz, da dieses Framework die technische Grundlage für einen Großteil der Entwicklungsaufgaben bildete. Apache OFBiz ist ein Open-Source-Framework zur Entwicklung von Unternehmensanwendungen. Es stellt verschiedene Komponenten und Funktionen bereit, die zur Umsetzung geschäftlicher Anwendungen genutzt und erweitert werden können. Dazu gehören unter anderem die Verarbeitung von Geschäftsprozessen, die Verwaltung von Daten und die Kommunikation zwischen einzelnen Anwendungskomponenten.
 Die Entwicklungsarbeit während der Praxisphase fand überwiegend innerhalb einer bestehenden Apache-OFBiz-Umgebung statt. Da zunächst keine praktischen Erfahrungen mit diesem Framework vorlagen, war eine Einarbeitung in dessen Struktur und Funktionsweise erforderlich. Im Verlauf der Praxisphase wurden die verschiedenen Bestandteile des Frameworks schrittweise kennengelernt und bei der Entwicklung neuer sowie bei der Anpassung bestehender Funktionen angewendet.
 
 ## Aufbau und Funktionsweise von Plugins
@@ -105,7 +105,9 @@ Damit die Benutzeroberfläche die Java-Methode aufrufen konnte, musste die Anfra
 Durch die Verbindung der HTML- und FreeMarker-Oberfläche mit Groovy und der Java-Eventklasse wurde die Verarbeitungskette zwischen Benutzereingabe und Anwendungslogik hergestellt.
 
 ![Bestätigung beim Überschreiben vorhandener Werte](images/4.png)
+
 ![Validierung der Benutzereingaben](images/5.png)
+
 ![Validierung der Benutzereingaben](images/6.png)
 
 ## Speicherung der Temperaturwerte in der Session
@@ -139,6 +141,7 @@ Mit der Umstellung auf eine Datenbank änderte sich ebenfalls die Grundlage für
 Nach dieser Erweiterung konnten die erfassten Temperaturwerte dauerhaft gespeichert und unabhängig von der ursprünglichen Session erneut abgerufen werden. Die Datenbank übernahm damit die zentrale Rolle bei der Speicherung und Bereitstellung der Temperaturdaten.
 
 ![Datenbankeinträge](images/7.png)
+
 ![Anzeige der gespeicherten Temperaturwerte](images/3.png)
 
 ## Fehleranalyse und Fehlerbehebung
@@ -195,6 +198,7 @@ Ein wesentlicher Bestandteil der Umsetzung bestand darin, die REST-API mit den z
 Durch diese Verbindung wurde eine zusätzliche Zugriffsmöglichkeit auf die Wetterstations-Anwendung geschaffen. Die vorhandenen Funktionen konnten nun nicht nur über die Weboberfläche, sondern auch über die REST-Schnittstelle angesprochen werden.
 
 ![](images/8.png)
+
 ![Beispielhafte REST-API-Anfragen und -Antworten in Bruno](images/9.png)
 
 # Weitere Entwicklungsaufgaben
@@ -261,4 +265,4 @@ References are automatically generated from the BibTex file (references.bib)
 
 # Verwendete Hilfsmittel
 
-OpenAI: *ChatGPT (GPT-6)*. Verwendet zur Unterstützung bei der Strukturierung des Praxisberichts, der Formulierung und Überarbeitung von Textpassagen sowie der Überprüfung von Rechtschreibung und Grammatik. Online verfügbar unter: [https://chatgpt.com/](https://chatgpt.com/) (Zugriff am: 09.12.2026).
+OpenAI: *ChatGPT (GPT-6)*. Unterstützung bei Rechtschreibkorrekturen und der sprachlichen Formulierung einzelner Textpassagen des Praxisberichts. Online verfügbar unter: [https://chatgpt.com/](https://chatgpt.com/) (Zugriff am: 09.12.2026).
