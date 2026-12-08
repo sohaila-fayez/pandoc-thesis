@@ -1,9 +1,9 @@
 ---
 title: "Praxisphasenbericht"
 #subtitle: "From Markdown to LaTeX to PDF"
-author: "Fayez Sohaila"
+author: "F"
 
-studentnumber: "1303146"
+studentnumber: "8"
 date: "30. November 2026"
 
 reviewer1:  "Prof.Dr.Robin Rasch, HSBI"
@@ -64,7 +64,7 @@ Neben der Entwicklung des eigenen Plugins gehörte auch die Arbeit mit bereits v
 Für die Umsetzung der Entwicklungsaufgaben kamen verschiedene Programmiersprachen und Technologien zum Einsatz. Diese erfüllten unterschiedliche Aufgaben innerhalb der Anwendungen und ergänzten sich bei der Implementierung der Funktionalitäten.
 Java wurde insbesondere für die Entwicklung von Klassen und die Implementierung von Anwendungslogik verwendet. Innerhalb des Wetterstationsprojekts wurde beispielsweise eine Java-Eventklasse zur Verarbeitung von Benutzeranfragen erstellt. Darüber hinaus gehörte die Analyse bestehender Java-Klassen zu den Aufgaben. Ein Beispiel hierfür war die Klasse EcsPartyWorker, deren Aufbau und Funktionsweise zunächst untersucht wurden, bevor darauf aufbauend Integrationstests entwickelt werden konnten.
 Groovy wurde innerhalb der Apache-OFBiz-Umgebung zur Verarbeitung von Anwendungslogik eingesetzt. Im Wetterstationsprojekt kam Groovy unter anderem dazu zum Einsatz, die benötigten Daten für die Darstellung der Anwendung aufzubereiten und an die Vorlagen weiterzugeben.
-SQL dient zur Abfrage und Verwaltung relationaler Datenbanken. Während der Praxisphase wurde SQL insbesondere im Zusammenhang mit der Speicherung und dem Abruf von Daten relevant. Bei der Entwicklung der Wetterstations-Anwendung wurde zunächst eine Speicherung innerhalb einer Session verwendet. In einem späteren Entwicklungsschritt wurde diese durch eine dauerhafte Speicherung in einer Datenbank ersetzt. Dadurch konnten die erfassten Daten auch nach dem Ende einer Sitzung weiterhin abgerufen werden.
+SQL dient zur Abfrage und Verwaltung relationaler Datenbanken. Während der Praxisphase waren relationale Datenbanken ein wichtiger Bestandteil der Entwicklungsarbeit. Die Speicherung und der Abruf der Datensätze erfolgten jedoch über die bereitgestellten Entity-Funktionen von Apache OFBiz. Bei der Entwicklung der Wetterstations-Anwendung wurde zunächst eine Speicherung innerhalb einer Session verwendet. In einem späteren Entwicklungsschritt wurde diese durch eine dauerhafte Speicherung in einer Datenbank ersetzt. Dadurch konnten die erfassten Daten auch nach dem Ende einer Sitzung weiterhin abgerufen werden.
 HTML wurde zur Strukturierung der Benutzeroberfläche verwendet. Für die dynamische Darstellung der Anwendungsinhalte kam zusätzlich FreeMarker (FTL) zum Einsatz. Dabei handelt es sich um eine Template-Engine, mit der dynamische Inhalte in HTML-Vorlagen eingebunden werden können. Im Wetterstationsprojekt wurden beide Technologien genutzt, um Eingabemöglichkeiten für Temperaturwerte sowie die Darstellung der gespeicherten Daten und Berechnungsergebnisse umzusetzen.
 
 ## Versionsverwaltung mit Git
@@ -93,7 +93,7 @@ Die Oberfläche wurde so gestaltet, dass Temperaturwerte über entsprechende Ein
 Zusätzlich wurde ein Bereich zur Darstellung der bereits erfassten Temperaturwerte erstellt. Dort wurden die gespeicherten Einträge sowie die berechneten statistischen Ergebnisse angezeigt. Durch die Verwendung von FreeMarker konnten die von der Anwendungslogik bereitgestellten Informationen dynamisch in die HTML-Vorlage eingebunden werden.
 Damit bildete die Benutzeroberfläche die Grundlage für die weitere Implementierung. Sie ermöglichte die Eingabe der Daten und stellte die Ergebnisse der Verarbeitung für den Benutzer dar.
 
-![Erste Version der Weatherstation](images/1.png)
+![Erste Version der Wetterstations-Anwendung](images/1.png)
 
 ## Verarbeitung und Validierung der Benutzereingaben mit Groovy und Java
 
@@ -103,6 +103,10 @@ Zusätzlich wurde eine Java-Eventklasse mit der Bezeichnung WeatherstationEvents
 Ein weiterer Bestandteil der Implementierung war die Überprüfung der Benutzereingaben. Fehlerhafte beziehungsweise ungültige Eingaben sollten erkannt werden, damit diese nicht unkontrolliert gespeichert wurden. Außerdem wurde überprüft, ob für ein Datum bereits ein Temperaturwert vorhanden war. Wurde ein doppelter Eintrag erkannt, erhielt der Benutzer die Möglichkeit, das Überschreiben des bisherigen Wertes zu bestätigen. Dabei wurden der vorhandene und der neu eingegebene Wert zum Vergleich berücksichtigt.
 Damit die Benutzeroberfläche die Java-Methode aufrufen konnte, musste die Anfrage in Apache OFBiz entsprechend eingebunden werden. Dazu wurde die zugehörige Request-Zuordnung in der Datei controller.xml definiert. Über diese Zuordnung konnte die Formularanfrage an die entsprechende Eventmethode weitergeleitet werden.
 Durch die Verbindung der HTML- und FreeMarker-Oberfläche mit Groovy und der Java-Eventklasse wurde die Verarbeitungskette zwischen Benutzereingabe und Anwendungslogik hergestellt.
+
+![Bestätigung beim Überschreiben vorhandener Werte](images/4.png)
+![Validierung der Benutzereingaben](images/5.png)
+![Validierung der Benutzereingaben](images/6.png)
 
 ## Speicherung der Temperaturwerte in der Session
 
@@ -123,15 +127,19 @@ Die Berechnungen sollten nach der Erfassung neuer Temperaturwerte durchgeführt 
 Für die Umsetzung wurde die Java-Eventklasse um die Methode calcTemperatureValues erweitert. Die berechneten Ergebnisse wurden anschließend für die weitere Verarbeitung bereitgestellt und auf der Benutzeroberfläche dargestellt.
 Damit wurde die Anwendung nicht nur zur Erfassung und Speicherung von Temperaturwerten verwendet, sondern ermöglichte auch deren statistische Auswertung.
 
+![Anzeige der in der Session gespeicherten Temperaturwerte und der Berechnungsergebnisse](images/2.png)
+
 ## Erweiterung um eine Datenbankspeicherung
 
 Nachdem die grundlegende Funktionalität mit einer Session-Speicherung umgesetzt worden war, wurde die Anwendung um eine dauerhafte Datenbankspeicherung erweitert. Die bisherige Speicherung innerhalb der Session war nur vorübergehend verfügbar. Für eine langfristige Nutzung sollten die erfassten Temperaturwerte daher unabhängig von der jeweiligen Benutzersitzung gespeichert und später erneut abgerufen werden können.
-Für diese Erweiterung musste zunächst die Datenstruktur für die Speicherung in der Datenbank eingerichtet werden. Dazu wurde das Datenmodell des Wetterstations-Plugins angepasst. Die Definition der benötigten Datenbankentitäten erfolgte in der Datei entitymodel.xml innerhalb des Plugin-Verzeichnisses.
-Anschließend wurde die bisherige Verarbeitungslogik angepasst. Die eingegebenen Temperaturwerte sollten nun nicht mehr ausschließlich in der Session abgelegt, sondern in der Datenbank gespeichert werden. Für die Speicherung und den Abruf der Datensätze wurden die Entity-Funktionen von Apache OFBiz verwendet. Dadurch konnte auf die vorhandenen Datenbankfunktionen des Frameworks zurückgegriffen werden, ohne die Datenbankabfragen selbst mit SQL implementieren zu müssen.
-Auch das erneute Auslesen der Temperaturwerte wurde angepasst. Die Anwendung bezog die für die Anzeige benötigten Daten nun aus der Datenbank. Die bisherige Session-Speicherung wurde damit als zentrale Datenquelle abgelöst.
-Mit der Umstellung auf eine Datenbank änderte sich ebenfalls die Grundlage für die statistischen Berechnungen. Die benötigten Temperaturwerte mussten nun aus der Datenbank gelesen werden. Die Berechnungen sollten weiterhin den Durchschnitt, das Minimum, das Maximum und die maximale Differenz ermitteln.
-Darüber hinaus musste die Darstellung der gespeicherten Einträge angepasst werden. Die Temperaturwerte sollten anhand ihres Datums sortiert angezeigt werden, damit die zeitliche Reihenfolge der Messungen nachvollziehbar blieb.
+Für diese Erweiterung musste zunächst die Datenstruktur für die Speicherung in der Datenbank eingerichtet werden. Dazu wurde das Datenmodell des Wetterstations-Plugins angepasst. Die Definition der benötigten Datenbankentität erfolgte in der Datei entitymodel.xml. Dabei wurde die Entity WeatherTemperature angelegt, die eine eindeutige ID, das Messdatum und den zugehörigen Temperaturwert enthält.
+Anschließend wurde die bisherige Verarbeitungslogik angepasst. Jeder Temperaturwert wird mit einem manuell eingegebenen Datum verknüpft und in der Datenbank gespeichert. Für den Zugriff auf die Datenbank wird der Apache-OFBiz-Delegator verwendet. Über ihn können neue Datensätze angelegt und vorhandene Datensätze aktualisiert werden. Dadurch konnte auf die vorhandenen Datenbankfunktionen des Frameworks zurückgegriffen werden, ohne eigene SQL-Abfragen implementieren zu müssen.
+Auch das erneute Auslesen der Temperaturwerte wurde angepasst. Dafür wird EntityQuery verwendet, um die gespeicherten Datensätze aus der Datenbank abzurufen. Die Abfrage sortiert die Werte anhand ihres Messdatums in chronologischer Reihenfolge. Anschließend werden die ausgelesenen Daten über eine Groovy-Aktion an das FreeMarker-Template übergeben und dort in einer Tabelle dargestellt.
+Mit der Umstellung auf eine Datenbank änderte sich ebenfalls die Grundlage für die statistischen Berechnungen. Die benötigten Temperaturwerte werden nun aus der Datenbank gelesen. Die Berechnungen ermitteln weiterhin den Durchschnitt, das Minimum, das Maximum und die maximale Differenz zwischen dem höchsten und niedrigsten Temperaturwert.
 Nach dieser Erweiterung konnten die erfassten Temperaturwerte dauerhaft gespeichert und unabhängig von der ursprünglichen Session erneut abgerufen werden. Die Datenbank übernahm damit die zentrale Rolle bei der Speicherung und Bereitstellung der Temperaturdaten.
+
+![Datenbankeinträge](images/7.png)
+![Anzeige der gespeicherten Temperaturwerte](images/3.png)
 
 ## Fehleranalyse und Fehlerbehebung
 
@@ -163,29 +171,31 @@ Durch die Einarbeitung wurde deutlich, dass die Auslagerung von Funktionen die S
 ## Auslagerung der Anwendungslogik in Services
 
 Im nächsten Schritt wurde die bestehende Logik der Wetterstations-Anwendung überarbeitet. Zuvor befanden sich wesentliche Verarbeitungsschritte direkt in den Eventmethoden. Diese sollten nun in eigenständige Services ausgelagert werden.
-Für die Umsetzung wurde die Java-Klasse WeatherStationServices erstellt. In dieser Klasse wurden die benötigten Servicemethoden implementiert. Dazu gehörten insbesondere die Verarbeitung und Speicherung neuer Temperaturwerte sowie die Berechnung der statistischen Kennzahlen.
+Für die Umsetzung wurde die Java-Klasse WeatherStationServices erstellt. In dieser Klasse wurden zwei zentrale Servicemethoden implementiert. Eine Methode übernimmt die Verarbeitung und Speicherung der Temperaturwerte, während die andere für die Berechnung der statistischen Kennzahlen zuständig ist.
 Die Definition der Services erfolgte in der Datei services.xml innerhalb des Plugin-Verzeichnisses. In dieser Datei werden die verfügbaren Services einschließlich ihrer Implementierung und der benötigten Ein- und Ausgabeparameter festgelegt. Dadurch kann Apache OFBiz die entsprechenden Methoden zuordnen und über seine Service-Verwaltung aufrufen.
 Bei der Implementierung mussten die besonderen Anforderungen der OFBiz-Service-Struktur berücksichtigt werden. Die Servicemethoden verwenden einen DispatchContext als Bestandteil ihrer Methodensignatur. Über diesen Kontext können die für die Ausführung benötigten Informationen und Parameter verarbeitet werden.
-Nach der Auslagerung wurde die bisherige Eventlogik angepasst. Die Eventmethoden sollten die entsprechenden Services aufrufen, anstatt die vollständige Verarbeitungslogik selbst auszuführen. Dadurch wurde die Zuständigkeit zwischen der Entgegennahme einer Benutzeranfrage und der eigentlichen Verarbeitung der Daten klarer getrennt.
+Nach der Auslagerung wurde die bisherige Eventlogik angepasst. Die Eventmethoden übernehmen weiterhin die Verarbeitung der eingehenden HTTP-Anfragen, lesen die benötigten Formulardaten aus und rufen anschließend den passenden Service auf. Die eigentliche Geschäftslogik wird somit nicht mehr direkt in den Events ausgeführt.
+Beim Speichern eines Temperaturwertes wird zunächst geprüft, ob für das eingegebene Datum bereits ein Datensatz vorhanden ist. Falls dies der Fall ist, wird der Benutzer gefragt, ob der vorhandene Wert überschrieben werden soll. Erst nach entsprechender Bestätigung wird der bestehende Datensatz aktualisiert. Andernfalls bleibt der bisher gespeicherte Wert erhalten.
 Diese Umstrukturierung verbesserte die Wiederverwendbarkeit der Funktionen. Die Services konnten nun auch von anderen Komponenten aufgerufen werden, ohne dass die Verarbeitung erneut implementiert werden musste.
 
 ## Erstellung von Worker-Methoden
 
 Neben den Services wurden auch Worker-Methoden entwickelt. Während die Services vollständige Anwendungsfunktionen bereitstellen, dienen Worker vor allem dazu, wiederkehrende Verarbeitungsschritte innerhalb des Quellcodes auszulagern.
-Dafür wurde die Java-Klasse WeatherstationWorker erstellt. In dieser Klasse wurden wiederverwendbare Hilfsfunktionen zusammengefasst. Ein Beispiel für eine solche Funktionalität war das wiederholte Auslesen der benötigten Daten aus der Datenbank.
-Durch die Auslagerung dieser Operationen mussten entsprechende Codeabschnitte nicht an mehreren Stellen erneut implementiert werden. Stattdessen konnten die benötigten Methoden von den jeweiligen Services aufgerufen werden.
-Die Worker-Methoden wurden als statische Methoden umgesetzt, sodass sie ohne die Erstellung einer zusätzlichen Objektinstanz verwendet werden konnten. Dadurch ließ sich die wiederkehrende Verarbeitung zentral organisieren.
-Die Trennung zwischen Services und Workern trug dazu bei, den Quellcode übersichtlicher aufzubauen. Während die Services die eigentlichen Anwendungsfunktionen bereitstellten, übernahmen die Worker einzelne wiederverwendbare Verarbeitungsschritte.
+Dafür wurde die Java-Klasse WeatherstationWorker erstellt. In dieser Klasse wurden wiederverwendbare Hilfsfunktionen zusammengefasst. Dazu gehören beispielsweise das Suchen eines Temperaturwertes anhand des Datums, das Erstellen neuer Datenbankeinträge, das Aktualisieren vorhandener Einträge und das Auslesen aller gespeicherten Temperaturwerte.
+Die Worker-Methoden wurden als statische Methoden umgesetzt, sodass sie ohne die Erstellung einer zusätzlichen Objektinstanz aufgerufen werden können. Die Services können dadurch auf diese Hilfsfunktionen zugreifen und die benötigten Verarbeitungsschritte wiederverwenden.
+Durch die Auslagerung dieser Operationen mussten entsprechende Codeabschnitte nicht an mehreren Stellen erneut implementiert werden. Die Trennung zwischen Services und Workern trug somit dazu bei, den Quellcode übersichtlicher aufzubauen und die Wartbarkeit der Anwendung zu verbessern.
 
 ## Entwicklung einer REST-API
 
 Nachdem die benötigten Services und Worker erstellt worden waren, folgte die Entwicklung einer REST-API. Ziel war es, die Funktionen der Wetterstations-Anwendung über eine definierte Schnittstelle zugänglich zu machen.
 Eine REST-API ermöglicht die Kommunikation zwischen verschiedenen Anwendungen über HTTP-Anfragen. Dabei können Daten an eine Schnittstelle übermittelt und Verarbeitungsergebnisse zurückgegeben werden. Dadurch lassen sich Anwendungsfunktionen auch unabhängig von der ursprünglichen Weboberfläche verwenden.
-Für die Umsetzung wurde innerhalb des Wetterstations-Plugins eine entsprechende REST-Konfigurationsdatei angelegt. Diese befand sich im Verzeichnis api und trug den Namen weatherstation.rest.xml.
-In dieser Datei wurden die benötigten API-Operationen definiert. Die Schnittstelle sollte Funktionen zum Hinzufügen und Auslesen von Temperaturwerten sowie zum Ausführen der statistischen Berechnungen bereitstellen.
+Für die Umsetzung wurde innerhalb des Wetterstations-Plugins eine REST-Konfigurationsdatei im Verzeichnis api angelegt. Diese trägt den Namen weatherstation.rest.xml. In dieser Datei wurden die benötigten API-Operationen definiert. Die Schnittstelle stellt Funktionen zum Hinzufügen und Auslesen von Temperaturwerten sowie zum Ausführen der statistischen Berechnungen bereit.
 Bei der Verarbeitung einer API-Anfrage werden die übermittelten Parameter an den entsprechenden Service weitergegeben. Dazu werden die benötigten Informationen im DispatchContext bereitgestellt. Die Ergebnisse der Serviceausführung werden anschließend über eine Ergebnisstruktur zurückgegeben.
 Ein wesentlicher Bestandteil der Umsetzung bestand darin, die REST-API mit den zuvor erstellten Services zu verbinden. Dadurch konnte auf die bereits implementierte Anwendungslogik zurückgegriffen werden. Die Funktionen zur Speicherung, zum Auslesen und zur Berechnung der Temperaturwerte mussten somit nicht ein zweites Mal für die REST-Schnittstelle entwickelt werden.
 Durch diese Verbindung wurde eine zusätzliche Zugriffsmöglichkeit auf die Wetterstations-Anwendung geschaffen. Die vorhandenen Funktionen konnten nun nicht nur über die Weboberfläche, sondern auch über die REST-Schnittstelle angesprochen werden.
+
+![](images/8.png)
+![Beispielhafte REST-API-Anfragen und -Antworten in Bruno](images/9.png)
 
 # Weitere Entwicklungsaufgaben
 
@@ -249,4 +259,6 @@ References are automatically generated from the BibTex file (references.bib)
 
 <!-- ==============  DO NOT EDIT THE SECTION ABOVE  ============== -->
 
+# Verwendete Hilfsmittel
 
+OpenAI: *ChatGPT (GPT-6)*. Verwendet zur Unterstützung bei der Strukturierung des Praxisberichts, der Formulierung und Überarbeitung von Textpassagen sowie der Überprüfung von Rechtschreibung und Grammatik. Online verfügbar unter: [https://chatgpt.com/](https://chatgpt.com/) (Zugriff am: 09.12.2026).
