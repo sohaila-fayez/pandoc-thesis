@@ -130,6 +130,7 @@ Damit wurde die Anwendung nicht nur zur Erfassung und Speicherung von Temperatur
 
 ![Anzeige der in der Session gespeicherten Temperaturwerte und der Berechnungsergebnisse](images/2.png)
 
+
 ## Erweiterung um eine Datenbankspeicherung
 
 Nachdem die grundlegende Funktionalität mit einer Session-Speicherung umgesetzt worden war, wurde die Anwendung um eine dauerhafte Datenbankspeicherung erweitert. Die bisherige Speicherung innerhalb der Session war nur vorübergehend verfügbar. Für eine langfristige Nutzung sollten die erfassten Temperaturwerte daher unabhängig von der jeweiligen Benutzersitzung gespeichert und später erneut abgerufen werden können.
@@ -199,6 +200,7 @@ Durch diese Verbindung wurde eine zusätzliche Zugriffsmöglichkeit auf die Wett
 ![Ausführung einer REST-API-Anfrage mit Bruno](images/8.png)
 
 ![Darstellung der REST-API-Antwort in Bruno](images/9.png)
+
 
 # Weitere Entwicklungsaufgaben
 
