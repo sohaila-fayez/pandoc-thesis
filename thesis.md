@@ -6,7 +6,7 @@ author: "Fayez Sohaila"
 studentnumber: "1303146"
 date: "30. November 2026"
 
-reviewer1:  "Prof.Dr.Robin Rasch, HSBI"
+reviewer:  "Prof.Dr.Robin Rasch, HSBI"
 
 #keywords: [Markdown, Example]
 lang: de-DE
@@ -109,6 +109,8 @@ Durch die Verbindung der HTML- und FreeMarker-Oberfläche mit Groovy und der Jav
 ![Validierung der Benutzereingaben](images/5.png)
 
 ![Validierung der Benutzereingaben](images/6.png)
+
+
 
 ## Speicherung der Temperaturwerte in der Session
 
