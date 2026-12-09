@@ -36,6 +36,8 @@ toc-depth: 3
 
 include-in-header:
   - __titlepage_simple.filled.tex
+  - |
+      \usepackage{float}
 
 include-before-body:
   - __frontmatter.filled.tex

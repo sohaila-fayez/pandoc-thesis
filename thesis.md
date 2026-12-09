@@ -93,7 +93,7 @@ Die Oberfläche wurde so gestaltet, dass Temperaturwerte über entsprechende Ein
 Zusätzlich wurde ein Bereich zur Darstellung der bereits erfassten Temperaturwerte erstellt. Dort wurden die gespeicherten Einträge sowie die berechneten statistischen Ergebnisse angezeigt. Durch die Verwendung von FreeMarker konnten die von der Anwendungslogik bereitgestellten Informationen dynamisch in die HTML-Vorlage eingebunden werden.
 Damit bildete die Benutzeroberfläche die Grundlage für die weitere Implementierung. Sie ermöglichte die Eingabe der Daten und stellte die Ergebnisse der Verarbeitung für den Benutzer dar.
 
-![Erste Version der Wetterstations-Anwendung](images/1.png)
+![Erste Version der Wetterstations-Anwendung](images/1.png){ width=80% fig-pos="H" }
 
 ## Verarbeitung und Validierung der Benutzereingaben mit Groovy und Java
 
@@ -104,10 +104,9 @@ Ein weiterer Bestandteil der Implementierung war die Überprüfung der Benutzere
 Damit die Benutzeroberfläche die Java-Methode aufrufen konnte, musste die Anfrage in Apache OFBiz entsprechend eingebunden werden. Dazu wurde die zugehörige Request-Zuordnung in der Datei controller.xml definiert. Über diese Zuordnung konnte die Formularanfrage an die entsprechende Eventmethode weitergeleitet werden.
 Durch die Verbindung der HTML- und FreeMarker-Oberfläche mit Groovy und der Java-Eventklasse wurde die Verarbeitungskette zwischen Benutzereingabe und Anwendungslogik hergestellt.
 
-![Bestätigung beim Überschreiben vorhandener Werte](images/4.png)
+![Bestätigung beim Überschreiben vorhandener Werte](images/4.png){ width=80% fig-pos="H" }
 
-![Validierung der Benutzereingaben](images/6.png)
-
+![Validierung der Benutzereingaben](images/6.png){ width=80% fig-pos="H" }
 
 ## Speicherung der Temperaturwerte in der Session
 
@@ -128,8 +127,7 @@ Die Berechnungen sollten nach der Erfassung neuer Temperaturwerte durchgeführt 
 Für die Umsetzung wurde die Java-Eventklasse um die Methode calcTemperatureValues erweitert. Die berechneten Ergebnisse wurden anschließend für die weitere Verarbeitung bereitgestellt und auf der Benutzeroberfläche dargestellt.
 Damit wurde die Anwendung nicht nur zur Erfassung und Speicherung von Temperaturwerten verwendet, sondern ermöglichte auch deren statistische Auswertung.
 
-![Anzeige der in der Session gespeicherten Temperaturwerte und der Berechnungsergebnisse](images/2.png)
-
+![Anzeige der in der Session gespeicherten Temperaturwerte und der Berechnungsergebnisse](images/2.png){ width=80% fig-pos="H" }
 
 ## Erweiterung um eine Datenbankspeicherung
 
@@ -140,9 +138,9 @@ Auch das erneute Auslesen der Temperaturwerte wurde angepasst. Dafür wird Entit
 Mit der Umstellung auf eine Datenbank änderte sich ebenfalls die Grundlage für die statistischen Berechnungen. Die benötigten Temperaturwerte werden nun aus der Datenbank gelesen. Die Berechnungen ermitteln weiterhin den Durchschnitt, das Minimum, das Maximum und die maximale Differenz zwischen dem höchsten und niedrigsten Temperaturwert.
 Nach dieser Erweiterung konnten die erfassten Temperaturwerte dauerhaft gespeichert und unabhängig von der ursprünglichen Session erneut abgerufen werden. Die Datenbank übernahm damit die zentrale Rolle bei der Speicherung und Bereitstellung der Temperaturdaten.
 
-![Gespeicherte Temperaturwerte in der Datenbank](images/7.png)
+![Gespeicherte Temperaturwerte in der Datenbank](images/7.png){ width=80% fig-pos="H" }
 
-![Anzeige der gespeicherten Temperaturwerte](images/3.png)
+![Anzeige der gespeicherten Temperaturwerte](images/3.png){ width=80% fig-pos="H" }
 
 ## Fehleranalyse und Fehlerbehebung
 
@@ -197,9 +195,9 @@ Bei der Verarbeitung einer API-Anfrage werden die übermittelten Parameter an de
 Ein wesentlicher Bestandteil der Umsetzung bestand darin, die REST-API mit den zuvor erstellten Services zu verbinden. Dadurch konnte auf die bereits implementierte Anwendungslogik zurückgegriffen werden. Die Funktionen zur Speicherung, zum Auslesen und zur Berechnung der Temperaturwerte mussten somit nicht ein zweites Mal für die REST-Schnittstelle entwickelt werden.
 Durch diese Verbindung wurde eine zusätzliche Zugriffsmöglichkeit auf die Wetterstations-Anwendung geschaffen. Die vorhandenen Funktionen konnten nun nicht nur über die Weboberfläche, sondern auch über die REST-Schnittstelle angesprochen werden.
 
-![Ausführung einer REST-API-Anfrage mit Bruno](images/8.png)
+![Ausführung einer REST-API-Anfrage mit Bruno](images/8.png){ width=80% fig-pos="H" }
 
-![Darstellung der REST-API-Antwort in Bruno](images/9.png)
+![Darstellung der REST-API-Antwort in Bruno](images/9.png){ width=80% fig-pos="H" }
 
 
 # Weitere Entwicklungsaufgaben
