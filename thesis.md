@@ -124,13 +124,12 @@ Dazu wurden folgende Kennzahlen implementiert:
 - Minimum: Ermittlung der niedrigsten eingegebenen Temperatur.
 - Maximum: Ermittlung der höchsten eingegebenen Temperatur.
 - Maximale Differenz: Berechnung der Differenz zwischen dem höchsten und dem niedrigsten gespeicherten Temperaturwert.
-Die Berechnungen sollten nach der Erfassung neuer Temperaturwerte durchgeführt werden. Zusätzlich wurde eine separate Möglichkeit vorgesehen, die Berechnungen über eine eigene Schaltfläche manuell auszulösen.
-Für die Umsetzung wurde die Java-Eventklasse um die Methode calcTemperatureValues erweitert. Die berechneten Ergebnisse wurden anschließend für die weitere Verarbeitung bereitgestellt und auf der Benutzeroberfläche dargestellt.
-Damit wurde die Anwendung nicht nur zur Erfassung und Speicherung von Temperaturwerten verwendet, sondern ermöglichte auch deren statistische Auswertung.
 
 ![Anzeige der in der Session gespeicherten Temperaturwerte und der Berechnungsergebnisse](images/2.png)
 
-
+Die Berechnungen sollten nach der Erfassung neuer Temperaturwerte durchgeführt werden. Zusätzlich wurde eine separate Möglichkeit vorgesehen, die Berechnungen über eine eigene Schaltfläche manuell auszulösen.
+Für die Umsetzung wurde die Java-Eventklasse um die Methode calcTemperatureValues erweitert. Die berechneten Ergebnisse wurden anschließend für die weitere Verarbeitung bereitgestellt und auf der Benutzeroberfläche dargestellt.
+Damit wurde die Anwendung nicht nur zur Erfassung und Speicherung von Temperaturwerten verwendet, sondern ermöglichte auch deren statistische Auswertung.
 
 ## Erweiterung um eine Datenbankspeicherung
 
